@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills | Laroya Zendric C.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+      --skill-bg: #e5e7eb;
+      --skill-html: #f16529;
+      --skill-css: #2965f1;
+      --skill-js: #f0db4f;
+      --skill-cpp: #00599c;
+      --star-color: #fbbf24; /* amber-400 */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(980px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 32px 0 18px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 4vw, 42px);
+    }
+
+    nav {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    nav a:hover {
+      background: rgba(15, 118, 110, 0.08);
+      color: var(--accent);
+    }
+    nav a[aria-current="page"] {
+      background: var(--accent);
+      color: white;
+      pointer-events: none;
+    }
+    nav a:active {
+      transform: translateY(1px);
+    }
+
+    main {
+      padding: 26px 0 44px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 0 rgba(17, 24, 39, 0.03);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .box h2 {
+      margin: 0 0 12px;
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    .box p {
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .box li {
+      margin: 8px 0;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Star icon style */
+    .star {
+      color: var(--star-color);
+      font-size: 1.2em;
+      user-select: none;
+    }
+
+    /* Skill bars */
+    .skill-bar {
+      background: var(--skill-bg);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      position: relative;
+      height: 24px;
+      font-weight: 600;
+      color: var(--text);
+      padding-left: 12px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      user-select: none;
+    }
+    .skill {
+      height: 100%;
+      border-radius: 12px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      opacity: 0.85;
+    }
+    .skill.html {
+      width: 90%;
+      background-color: var(--skill-html);
+    }
+    .skill.css {
+      width: 75%;
+      background-color: var(--skill-css);
+    }
+    .skill.js {
+      width: 60%;
+      background-color: var(--skill-js);
+    }
+    .skill.cpp {
+      width: 70%;
+      background-color: var(--skill-cpp);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>My Skills</h1>
+    </div>
+  </header>
+
+  <nav aria-label="Primary navigation">
+    <div class="container">
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="skills.html" aria-current="page">💻 Skills</a></li>
+        <li><a href="lessons.html">📚 Lessons</a></li>
+        <li><a href="contact.html">✉️ Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <section class="box">
+        <h2>Technical Skills</h2>
+
+        <p>HTML</p>
+        <div class="skill-bar">HTML<div class="skill html"></div></div>
+
+        <p>C++</p>
+        <div class="skill-bar">C++<div class="skill cpp"></div></div>
+
+        <p>CSS</p>
+        <div class="skill-bar">CSS<div class="skill css"></div></div>
+
+        <p>JavaScript</p>
+        <div class="skill-bar">JavaScript<div class="skill js"></div></div>
+      </section>
+
+      <section class="box">
+        <h2>Soft Skills</h2>
+        <ul>
+          <li>
+            Communication
+            <span class="star" title="4 stars">⭐️⭐️⭐️⭐️</span>
+          </li>
+          <li>
+            Teamwork
+            <span class="star" title="3 stars">⭐️⭐️⭐️</span>
+          </li>
+          <li>
+            Problem Solving
+            <span class="star" title="3 stars">⭐️⭐️⭐️</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>Hobbies / Interests</h2>
+        <ul>
+          <li>🎮 Gaming</li>
+          <li>🏊 Swimming</li>
+          <li>😴 Sleeping</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Laroya Zendric C</p>
+    </div>
+  </footer>
+</body>
+</html>

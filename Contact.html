@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Laroya Zendric C.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --card:#ffffff;
+      --accent:#0f766e;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+      --danger: #b91c1c;
+      --focus: rgba(15,118,110,.22);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height:1.6;
+    }
+
+    .container{
+      width:min(980px, calc(100% - 40px));
+      margin:0 auto;
+      padding: 0 20px;
+    }
+
+    header{
+      border-bottom:1px solid var(--line);
+      padding:32px 0 18px;
+      text-align:center;
+    }
+    header h1{
+      margin:0;
+      font-family:"Fraunces", serif;
+      font-weight:700;
+      letter-spacing:-0.02em;
+      font-size:clamp(28px, 4vw, 42px);
+    }
+    header p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    nav{
+      border-bottom:1px solid var(--line);
+      background:#fff;
+    }
+    nav ul{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      padding:12px 0;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    nav a:hover{
+      background: rgba(15,118,110,.08);
+      color: var(--accent);
+    }
+    nav a[aria-current="page"]{
+      background: var(--accent);
+      color: #fff;
+      pointer-events:none;
+    }
+    nav a:active{ transform: translateY(1px); }
+
+    main{ padding: 26px 0 44px; }
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .box{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: 0 1px 0 rgba(17,24,39,.03);
+      padding: 18px 18px;
+    }
+    .box h2{
+      margin:0 0 10px;
+      font-family:"Fraunces", serif;
+      font-size:22px;
+      letter-spacing:-0.01em;
+      color: var(--accent);
+    }
+    .box p{ margin: 0 0 10px; color: var(--muted); }
+
+    .contact-list{
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .contact-item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff, #fbfbfb);
+    }
+    .pill{
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #0b3b37;
+      background: rgba(15,118,110,.10);
+      border: 1px solid rgba(15,118,110,.18);
+      padding: 6px 8px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .contact-item a{
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-item a:hover{ color: var(--accent); text-decoration: underline; }
+    .small{
+      display:block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    form{
+      display:grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    label{
+      font-weight: 600;
+      font-size: 14px;
+      display:block;
+      margin-bottom: 6px;
+    }
+    .field{
+      display:block;
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+      box-shadow: 0 1px 0 rgba(17,24,39,.02);
+      font-size: 15px;
+    }
+    .field:focus{
+      border-color: rgba(15,118,110,.55);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+    textarea.field{
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .hint{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(15,118,110,.35);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: .01em;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      box-shadow: 0 10px 20px rgba(15,118,110,.18);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 26px rgba(15,118,110,.22);
+    }
+    .btn:active{
+      transform: translateY(0px) scale(.99);
+      box-shadow: 0 8px 18px rgba(15,118,110,.18);
+    }
+
+    .btn.secondary{
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .btn.secondary:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(17,24,39,.06);
+    }
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 0;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (min-width: 860px){
+      .layout{
+        grid-template-columns: 1fr 1.2fr;
+        align-items:start;
+      }
+      .row{
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Contact Me</h1>
+      <p>Send me a message and I’ll get back to you.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Primary navigation">
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="lessons.html">Lessons</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="layout">
+        <!-- Contact info -->
+        <section class="box" aria-label="Contact information">
+          <h2>My Contact Info</h2>
+          <p>You can contact me using the details below:</p>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="pill">Email</span>
+              <div>
+                <a href="mailto:email@zedlaroya931.com">email@zedlaroya931.com</a>
+                <span class="small">Click to open your email app</span>
+              </div>
+            </li>
+
+            <li class="contact-item">
+              <span class="pill">Phone</span>
+              <div>
+                <a href="tel:+639504355908">09504355908</a>
+                <span class="small">Click to call on mobile</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Contact form -->
+        <section class="box" aria-label="Contact form">
+          <h2>Send a Message</h2>
+          <p class="hint">Please fill out the form. All fields are required.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <div>
+                <label for="visitorName">Your Name</label>
+                <input class="field" type="text" id="visitorName" name="visitorName" placeholder="Enter your name" autocomplete="name" />
+              </div>
+
+              <div>
+                <label for="visitorEmail">Your Email</label>
+                <input class="field" type="email" id="visitorEmail" name="visitorEmail" placeholder="Enter your email" autocomplete="email" />
+              </div>
+            </div>
+
+            <div>
+              <label for="visitorMessage">Message</label>
+              <textarea class="field" id="visitorMessage" name="visitorMessage" placeholder="Type your message here..."></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Submit</button>
+              <button class="btn secondary" type="reset">Clear</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Laroya Zendric C Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const nameEl = document.getElementById("visitorName");
+    const emailEl = document.getElementById("visitorEmail");
+    const msgEl = document.getElementById("visitorMessage");
+
+    function isBlank(v){ return !v || !v.trim(); }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const message = msgEl.value.trim();
+
+      // Validate required fields (dialog box requirement)
+      if (isBlank(name) || isBlank(email) || isBlank(message)) {
+        alert("Please complete the form.\n\nRequired:\n- Name\n- Email\n- Message");
+        return;
+      }
+
+      // Optional email format check (simple)
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      // Acknowledge receipt (dialog box requirement)
+      alert(
+        "Message received!\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Message: " + message + "\n\n" +
+        "Thank you for contacting me!"
+      );
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
